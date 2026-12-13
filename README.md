@@ -37,7 +37,7 @@ The committed copy of the full report is `samples/sample-report.md`. A test rege
 Tests and mutation check (pytest is the only dependency):
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 python3 -m pytest -q
 python3 mutants.py
 ```
