@@ -1,12 +1,12 @@
 # ai-artifact-assurance
 
-Proves: a deterministic CLI turns an AI-generated draft plus its source files into a hashed evidence report, and its tests have teeth. Verify in 60s: `python3 assure.py samples/artifact.md --source samples/source.md; echo "exit code: $?"`
+Demonstrates: a CLI that turns an AI-generated draft plus its source files into a hashed evidence report. Verify (needs Python 3.10 or newer, standard library only): `python3 assure.py samples/artifact.md --source samples/source.md; echo "exit code: $?"`
 
-Result: `python3 mutants.py` prints `mutants killed: 7/7`.
+Result: after the hash-locked test install under Tests, `make mutants` (or `python3 mutants.py`) prints `mutants killed: 7/7`. The 7 mutants are chosen by the author, so this shows the suite catches those 7 breakages and no more.
 
 Where this fits: OWASP LLM Top 10 2025 LLM09 Misinformation; NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
-A small, deterministic, standard-library Python CLI. Input is an artifact (text, markdown or code) and optional source files. Output is a timestamped **evidence report** in Markdown.
+A small standard-library Python CLI (Python 3.10 or newer, the oldest version CI runs). Input is an artifact (text, markdown or code) and optional source files. Output is a timestamped **evidence report** in Markdown. For the same artifact, sources and working directory the report is byte-identical except the UTC timestamp line. Reports shown relative to the working directory change with it, and `--stamp` output depends on the `ots` tool and the network.
 
 > **Evidence, not attestation.** The tool gathers and presents findings on an artifact at a point in time. It does not certify it, attest to it, or give an opinion on correctness or compliance. Every report ends with that disclaimer.
 
@@ -14,7 +14,9 @@ A small, deterministic, standard-library Python CLI. Input is an artifact (text,
 
 AI-generated drafts can reach a customer or a payment run with a leaked credential, a number nobody can trace to a source, or two figures that contradict each other. This tool flags those before the draft ships and records what was checked, with a hash.
 
-## Run it in 60 seconds
+## Run it
+
+From a checkout of this repository:
 
 ```bash
 python3 assure.py samples/artifact.md --source samples/source.md
@@ -34,15 +36,7 @@ The sample artifact is built to raise FLAGs, so the exit code is `1`. The printe
 
 The committed copy of the full report is `samples/sample-report.md`. A test regenerates it and compares it, with timestamps masked.
 
-Tests and mutation check (pytest is the only dependency):
-
-```bash
-pip install --require-hashes -r requirements.txt
-python3 -m pytest -q
-python3 mutants.py
-```
-
-`mutants.py` breaks `assure.py` in 7 known ways, on a temporary copy, and requires the test suite to fail each time. It exits 0 only if the control run passes and all 7 mutants are killed.
+The sample report and the tests are covered under Tests below.
 
 ## Interface
 
@@ -81,6 +75,17 @@ Report format: artifact name, path, size, SHA-256 and UTC timestamp; a findings 
 - Absence of a FLAG is not proof of absence. A human reviewer renders any opinion.
 
 ## Tests
+
+pytest is the only dependency, and the install is hash-locked. The optional `--stamp` path also needs the separate `ots` tool (`pip install opentimestamps-client`); that extra is unpinned and sits outside the test path.
+
+```bash
+python3 -m pip install --require-hashes -r requirements.txt
+make test      # python3 -m pytest -q
+make mutants   # control run plus 7 mutants, each must turn the suite red
+make regen     # sample report regenerated and compared with samples/sample-report.md
+```
+
+`mutants.py` breaks `assure.py` in 7 known ways, on a temporary copy, and requires the test suite to fail each time. It exits 0 only if the control run passes and all 7 mutants are killed.
 
 Each check has a planted positive (must FLAG) and a clean negative (must PASS), plus hash determinism and end-to-end CLI runs. `tests/test_hostile.py` and `tests/test_redteam.py` hold adversarial cases: evasion by invisible or look-alike characters, secret shapes, changed numbers and negation in quoted claims, false positives (order ids, step numbers), exit codes, absolute paths in output, and a check that the shape counts in this README equal the counts in the code. Tests marked strict-xfail document known gaps.
 
