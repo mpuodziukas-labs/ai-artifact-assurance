@@ -613,17 +613,17 @@ def render_markdown(result: dict) -> str:
     a("")
     a("## Artifact under examination")
     a("")
-    a(f"- **File:** `{result['artifact_name']}`")
-    a(f"- **Path:** `{result['artifact_path']}`")
-    a(f"- **Size:** {result['artifact_bytes']} bytes")
-    a(f"- **SHA-256:** `{result['artifact_sha256']}`")
+    a(f"- File: `{result['artifact_name']}`")
+    a(f"- Path: `{result['artifact_path']}`")
+    a(f"- Size: {result['artifact_bytes']} bytes")
+    a(f"- SHA-256: `{result['artifact_sha256']}`")
     if result["sources"]:
-        a(f"- **Sources supplied:** {len(result['sources'])}")
+        a(f"- Sources supplied: {len(result['sources'])}")
         for s in result["sources"]:
             a(f"  - `{s}`")
     else:
-        a("- **Sources supplied:** none")
-    a(f"- **Tamper-evident stamp:** {result['stamp_detail']}")
+        a("- Sources supplied: none")
+    a(f"- Tamper-evident stamp: {result['stamp_detail']}")
     a("")
 
     a("## Findings")

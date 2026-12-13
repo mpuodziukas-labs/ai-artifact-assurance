@@ -1,23 +1,23 @@
 # AI-Output Assurance Report
 
-**Generated (UTC):** 2026-10-07T03:32:53Z  
+**Generated (UTC):** 2026-12-13T19:50:21Z  
 **Tool:** assure.py v1.0.0
 
 ## Artifact under examination
 
-- **File:** `artifact.md`
-- **Path:** `samples/artifact.md`
-- **Size:** 468 bytes
-- **SHA-256:** `313682a786cba11c10a71b34d70dc20f10198ca23c4f1a06342433a4bb4f1fd4`
-- **Sources supplied:** 1
+- File: `artifact.md`
+- Path: `samples/artifact.md`
+- Size: 468 bytes
+- SHA-256: `313682a786cba11c10a71b34d70dc20f10198ca23c4f1a06342433a4bb4f1fd4`
+- Sources supplied: 1
   - `samples/source.md`
-- **Tamper-evident stamp:** Provenance stamp not requested (--stamp to enable).
+- Tamper-evident stamp: Provenance stamp not requested (--stamp to enable).
 
 ## Findings
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| Provenance | **PASS** | SHA-256 recorded; report timestamped 2026-10-07T03:32:53Z. OpenTimestamps stamp not requested. |
+| Provenance | **PASS** | SHA-256 recorded; report timestamped 2026-12-13T19:50:21Z. OpenTimestamps stamp not requested. |
 | Source-grounding | **FLAG** | 3 of 6 claim span(s) not found in / supported by supplied sources. |
 | Secret / PII scan | **FLAG** | 2 potential secret/PII pattern(s) detected (redacted). |
 | Internal consistency | **FLAG** | 1 metric(s) asserted with conflicting values. |
