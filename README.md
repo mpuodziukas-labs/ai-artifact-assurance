@@ -74,6 +74,14 @@ Report format: artifact name, path, size, SHA-256 and UTC timestamp; a findings 
 - Report paths are shown relative to the directory you run the tool from.
 - Absence of a FLAG is not proof of absence. A human reviewer renders any opinion.
 
+## Quickstart
+
+```bash
+make test
+```
+
+The selftest is `make selftest`, which runs `mutants.py` (the planted-breakage run described under Tests).
+
 ## Tests
 
 pytest is the only dependency, and the install is hash-locked. The optional `--stamp` path also needs the separate `ots` tool (`pip install opentimestamps-client`); that extra is unpinned and sits outside the test path.

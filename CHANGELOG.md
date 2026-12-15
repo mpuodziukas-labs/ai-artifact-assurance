@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15
+- docs: Quickstart section and selftest make target (runs mutants.py)
 - chore: mark hashed lockfile as generated text
 
 ## 2026-12-13
