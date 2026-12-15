@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15
+- chore: mark hashed lockfile as generated text
+
 ## 2026-12-13
 - docs: sample report lists artifact fields as plain labels, generator and sample updated
 - docs: README claims reconciled with code after hostile review
