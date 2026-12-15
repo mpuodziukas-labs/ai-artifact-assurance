@@ -1,6 +1,6 @@
 # ai-artifact-assurance
 
-Demonstrates: a CLI that turns an AI-generated draft plus its source files into a hashed evidence report. Verify (needs Python 3.10 or newer, standard library only): `python3 assure.py samples/artifact.md --source samples/source.md; echo "exit code: $?"`
+Shows: a CLI that turns an AI-generated draft plus its source files into a hashed evidence report. Verify (needs Python 3.10 or newer, standard library only): `python3 assure.py samples/artifact.md --source samples/source.md; echo "exit code: $?"`
 
 Result: after the hash-locked test install under Tests, `make mutants` (or `python3 mutants.py`) prints `mutants killed: 7/7`. The 7 mutants are chosen by the author, so this shows the suite catches those 7 breakages and no more.
 
