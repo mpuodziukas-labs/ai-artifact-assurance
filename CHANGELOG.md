@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- docs: first-screen if/then block, control map with OSCAL file, plainer README prose
+
 ## 2026-12-15
 - docs: Quickstart section and selftest make target (runs mutants.py)
 - chore: mark hashed lockfile as generated text
